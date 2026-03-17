@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Birthday Final</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:black;color:white;overflow:hidden}
+
+/* screens */
+.screen{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+transition:1s;
+}
+.hidden{opacity:0;pointer-events:none}
+
+/* intro */
+#intro{background:radial-gradient(circle,#ff0080,#000);}
+.intro-text{font-size:clamp(24px,5vw,40px)}
+
+/* typing */
+#typing{background:#000;}
+.typing-text{
+font-size:clamp(16px,4vw,22px);
+border-right:2px solid white;
+white-space:nowrap;
+overflow:hidden;
+}
+
+/* FINAL */
+#final{background:black;position:relative}
+
+/* snow */
+.snow{
+position:absolute;
+width:4px;
+height:4px;
+background:white;
+border-radius:50%;
+box-shadow:
+0 0 6px #fff,
+0 0 12px #fff,
+0 0 25px rgba(255,255,255,0.9);
+opacity:0.9;
+animation:snowFall linear infinite;
+}
+@keyframes snowFall{
+0%{transform:translateY(-10px)}
+100%{transform:translateY(100vh)}
+}
+
+/* text */
+#mainText{
+font-size:clamp(16px,4vw,22px);
+max-width:700px;
+line-height:1.9;
+color:#ff6b9a;
+text-shadow:0 0 5px rgba(255,105,150,0.4);
+}
+
+/* button */
+.btn{
+margin-top:30px;
+padding:12px 28px;
+border:none;
+border-radius:30px;
+background:white;
+color:black;
+cursor:pointer;
+font-weight:600;
+}
+
+/* FINAL SCREEN */
+#finalWish{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:black;
+opacity:0;
+pointer-events:none;
+transition:1s;
+}
+
+/* 🔥 STYLISH NAME */
+.name{
+font-family:'Playfair Display', serif;
+font-size:1.3em;
+letter-spacing:3px;
+color:#ffffff;
+
+text-shadow:
+0 0 10px #fff,
+0 0 25px #fff,
+0 0 50px rgba(255,255,255,0.9),
+0 0 100px rgba(255,255,255,0.7);
+
+animation:glowPulse 2s infinite alternate;
+}
+
+@keyframes glowPulse{
+from{opacity:0.8; transform:scale(1)}
+to{opacity:1; transform:scale(1.08)}
+}
+
+/* final text */
+.bigText{
+font-family:'Great Vibes';
+font-size:clamp(40px,8vw,70px);
+color:#ff5c8a;
+text-shadow:0 0 12px rgba(255,0,120,0.5);
+}
+
+.subText{
+margin-top:15px;
+font-size:clamp(18px,4vw,24px);
+color:#ff6b9a;
+}
+
+/* hearts */
+.heart{
+position:absolute;
+color:#ff4e8a;
+animation:float 6s linear infinite;
+}
+@keyframes float{
+0%{transform:translateY(0)}
+100%{transform:translateY(-100vh)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- intro -->
+<div class="screen" id="intro">
+<div class="intro-text">I HAVE SOMETHING FOR YOU ❤️</div>
+<button class="btn" onclick="next1()">Open</button>
+</div>
+
+<!-- typing -->
+<div class="screen hidden" id="typing">
+<div class="typing-text" id="text"></div>
+<button class="btn" onclick="next2()" id="nextBtn" style="display:none">Continue</button>
+</div>
+
+<!-- final -->
+<div class="screen hidden" id="final">
+<div id="mainText"></div>
+<button class="btn" id="loveBtn" onclick="showLove()" style="display:none">Feel My Love 💖</button>
+</div>
+
+<!-- final wish -->
+<div id="finalWish">
+<div class="bigText">Happy Birthday <span class="name">REHANA</span> ❤️</div>
+<div class="subText">you are my forever ❤️ - Rohith</div>
+</div>
+
+<script>
+
+/* intro */
+function next1(){
+intro.classList.add('hidden');
+typing.classList.remove('hidden');
+typeIntro();
+}
+
+let msg="Before this day ends... I just want you to know something very important...";
+let i=0;
+
+function typeIntro(){
+let t=document.getElementById('text');
+let interval=setInterval(()=>{
+if(i<msg.length){
+t.innerHTML+=msg.charAt(i);
+i++;
+}else{
+clearInterval(interval);
+nextBtn.style.display='block';
+}
+},40);
+}
+
+/* next */
+function next2(){
+typing.classList.add('hidden');
+final.classList.remove('hidden');
+createSnow();
+typeMain();
+}
+
+/* snow */
+function createSnow(){
+for(let i=0;i<80;i++){
+let s=document.createElement("div");
+s.className="snow";
+s.style.left=Math.random()*100+"vw";
+s.style.animationDuration=(6+Math.random()*6)+"s";
+document.body.appendChild(s);
+}
+}
+
+/* message */
+let message="You are not just someone special… you are my entire universe. Every moment with you feels like a dream I never want to wake up from. Your smile is my peace, your happiness is my purpose. On this beautiful day, I just want to remind you that you are deeply loved, endlessly cherished, and forever mine. No matter what life brings, I will always stand beside you, holding your hand, protecting your heart, and loving you more with every passing day.";
+
+let j=0;
+
+function typeMain(){
+let box=document.getElementById("mainText");
+
+let interval=setInterval(()=>{
+if(j<message.length){
+box.innerHTML+=message.charAt(j);
+j++;
+}else{
+clearInterval(interval);
+loveBtn.style.display="block";
+}
+},40);
+}
+
+/* final */
+function showLove(){
+
+/* remove pink text */
+document.getElementById("mainText").remove();
+document.getElementById("loveBtn").remove();
+
+/* show final */
+finalWish.style.opacity=1;
+finalWish.style.pointerEvents='all';
+
+/* more snow */
+for(let i=0;i<120;i++){
+let s=document.createElement("div");
+s.className="snow";
+s.style.left=Math.random()*100+"vw";
+s.style.animationDuration=(6+Math.random()*6)+"s";
+document.body.appendChild(s);
+}
+
+/* hearts */
+for(let i=0;i<60;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤";
+h.style.left=Math.random()*100+"vw";
+h.style.top=Math.random()*100+"vh";
+h.style.animationDuration=(4+Math.random()*3)+"s";
+document.body.appendChild(h);
+}
+}
+
+</script>
+
+</body>
+</html>
